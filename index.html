@@ -80,6 +80,21 @@
   </a>
 </section>
 
+<section class="subscribe">
+  <h2>Get a note when our first incense arrives</h2>
+  <p>Leave your email and we'll write when it's ready. No newsletters, no noise — one note, when there's something to say.</p>
+  <!-- Subscribe is front-end only for now: no backend, no mailing list yet.
+       The form opens the visitor's email client (mailto). A proper signup
+       backend can be wired up later, when there's real traffic. -->
+  <form class="subscribe-form" action="mailto:hello@orvancie.com?subject=Notify%20me%20when%20Orvancie%20incense%20arrives" method="post" enctype="text/plain">
+    <label for="subscribe-email">Email address</label>
+    <div class="subscribe-row">
+      <input id="subscribe-email" name="email" type="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit">Notify me</button>
+    </div>
+  </form>
+</section>
+
 <section class="contact" id="contact">
   <h2>Questions?</h2>
   <p>Questions, or want to hear when we launch? Email us at <a href="mailto:hello@orvancie.com">hello@orvancie.com</a>.</p>
