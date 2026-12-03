@@ -1,53 +1,174 @@
-/* Orvancie — static site, no framework, no JavaScript. */
+/* Orvancie — static site, no framework, no JavaScript, no images, no external fonts. */
+:root {
+  --bg: #F4F0E8;
+  --card: #EAE3D6;
+  --text: #2B2A27;
+  --muted: #6B665D;
+  --accent: #8A9A8B;
+  --btn: #3F4A44;
+  --line: #D8D0C0;
+}
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: #faf7f2; color: #2b2620;
-  font-family: Georgia, 'Times New Roman', serif; line-height: 1.7;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.8;
 }
-a { color: #6b4f2a; }
-.wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 64px; }
-header.site { text-align: center; padding: 56px 20px 8px; }
-header.site h1 { font-size: 34px; letter-spacing: .35em; margin: 0 0 6px; font-weight: normal; }
-.brand { text-transform: uppercase; }
-header.site p.tag { margin: 0; color: #7a6f60; font-style: italic; }
-nav { text-align: center; padding: 16px 0 8px; font-size: 14px; }
-nav a { margin: 0 12px; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-.hero img, figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
-.hero { margin: 28px 0 8px; }
-figcaption { font-size: 13px; color: #8a7d6c; text-align: center; margin-top: 8px; font-family: system-ui, sans-serif; }
-h2 { font-size: 24px; margin: 40px 0 10px; font-weight: normal; }
-h3 { font-size: 18px; margin: 28px 0 6px; font-weight: normal; }
-p { margin: 0 0 14px; }
-.product { border-top: 1px solid #ddd2c2; border-bottom: 1px solid #ddd2c2; padding: 28px 0; margin: 32px 0; }
-.product-media {
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  background: #e9e2d6;
-  border-radius: 4px;
+a { color: var(--btn); }
+h1, h2, h3 {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-weight: normal;
+  line-height: 1.3;
+}
+h1 { font-size: 40px; margin: 0 0 16px; }
+h2 { font-size: 28px; margin: 0 0 16px; }
+h3 { font-size: 20px; margin: 0 0 8px; }
+p { margin: 0 0 16px; max-width: 60ch; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+section { margin: 80px 0; }
+
+/* Brand: HTML keeps "Orvancie", CSS shows ORVANCIE. */
+.brand { text-transform: uppercase; letter-spacing: .3em; }
+
+/* Header: brand left, nav right. */
+header.site {
   display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 32px 0;
+}
+header.site .brand { font-size: 22px; letter-spacing: .35em; margin: 0; }
+header.site nav { font-size: 14px; }
+header.site nav a { margin-left: 24px; text-decoration: none; color: var(--text); }
+header.site nav a:first-child { margin-left: 0; }
+header.site nav a:hover { text-decoration: underline; }
+
+/* Hero: text left, arch right. */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.hero-arch {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 30%, rgba(138, 154, 139, .38), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 72% 68%, rgba(234, 227, 214, .85), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 50% 18%, rgba(138, 154, 139, .22), transparent 70%),
+    linear-gradient(180deg, var(--card), var(--bg));
+}
+
+/* Buttons: dark ink green, 4px radius, lighter on hover. */
+.btn {
+  display: inline-block;
+  background: var(--btn);
+  color: #F4F0E8;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 12px 26px;
+  border-radius: 4px;
+}
+.btn:hover { background: #4E5B54; }
+
+/* Products: three arched cards. */
+.products .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 32px 0;
+}
+.card {
+  aspect-ratio: 3 / 4;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px 999px 0 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+.card span { font-size: 13px; color: var(--muted); }
+/* When a product arrives, the <img> fills the arch and the name sits below it. */
+.card img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
   object-fit: cover;
+  display: block;
 }
-.product-media span {
-  font-family: system-ui, sans-serif;
+.card-name {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 18px;
+  margin: 12px 0;
+}
+.price-note { font-size: 14px; color: var(--muted); }
+
+/* Scenes: three text blocks, middle one slightly lower. */
+.scenes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+.scene:nth-child(2) { transform: translateY(16px); }
+.scene p { color: var(--muted); font-size: 15px; }
+
+/* Guide entry: horizontal card. */
+.guide-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+.guide-card h2 { margin: 0 0 8px; }
+.guide-card p { margin: 0; color: var(--muted); }
+.guide-link { white-space: nowrap; font-size: 15px; }
+
+/* Contact + footer. */
+.contact .btn { margin-top: 8px; }
+footer {
+  color: var(--muted);
   font-size: 13px;
-  color: #8a7d6c;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--line);
+  margin-top: 80px;
 }
-.product .price-note { font-family: system-ui, sans-serif; font-size: 14px; color: #7a6f60; }
-.chat { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
-.chat a {
-  font-family: system-ui, sans-serif; font-size: 15px; text-decoration: none;
-  border: 1px solid #6b4f2a; border-radius: 999px; padding: 10px 18px; color: #6b4f2a;
-}
-.chat a:hover { background: #6b4f2a; color: #faf7f2; }
+footer a { color: var(--muted); }
+
+/* Article pages. */
 .note {
-  font-family: system-ui, sans-serif; font-size: 13px; color: #8a7d6c;
-  border-left: 3px solid #ddd2c2; padding-left: 12px; margin: 24px 0;
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+  margin: 24px 0;
 }
+article.guide h1 { font-size: 32px; }
+.meta { font-size: 13px; color: var(--muted); }
 ul { padding-left: 20px; }
 li { margin-bottom: 6px; }
-footer { text-align: center; color: #8a7d6c; font-size: 13px; font-family: system-ui, sans-serif; padding: 32px 0 0; }
-article.guide h1 { font-size: 28px; font-weight: normal; line-height: 1.3; }
-.meta { font-family: system-ui, sans-serif; font-size: 13px; color: #8a7d6c; }
+
+/* Mobile: 375px. */
+@media (max-width: 720px) {
+  h1 { font-size: 32px; }
+  h2 { font-size: 24px; }
+  section { margin: 64px 0; }
+  header.site { flex-wrap: wrap; gap: 12px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .hero-arch { max-width: 320px; }
+  .products .cards { grid-template-columns: 1fr; gap: 20px; }
+  .card { max-width: 320px; margin: 0 auto; width: 100%; }
+  .scenes-grid { grid-template-columns: 1fr; gap: 24px; }
+  .scene:nth-child(2) { transform: none; }
+  .guide-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+}
