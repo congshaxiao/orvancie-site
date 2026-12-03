@@ -4,7 +4,7 @@ Orvancie — a small incense brand. Static site, no database, no JavaScript, no 
 
 ## What this site does
 
-- Homepage: hero (text + arched gradient, one WhatsApp button), three product placeholder cards, three scenes (yoga / meditation / sleep), a guide entry, and a contact section (email). No product yet.
+- Homepage: hero (text + smoke photo in the arch, one WhatsApp button), three scene cards with photos (yoga / meditation / sleep), About, a guide entry, a subscribe block, and a contact section (email). No product yet.
 - Guides (`/blog/`): short SEO articles. Article URLs use English keywords, no dates, e.g. `/blog/how-to-burn-incense-sticks-for-sleep.html`.
 - No store yet. Orders go through chat; price and shipping are confirmed in chat.
 
@@ -32,5 +32,7 @@ WhatsApp is filled in: the homepage chat button links to `https://wa.me/44785185
 ## Notes
 
 - No prices on the site yet — price and shipping are confirmed in chat.
-- The product section uses a CSS placeholder box (`.product-media`) — no photos on the site right now. When our own product photos are ready, replace the placeholder div with an `<img class="product-media">` (same class, same layout).
+- Photos live in `images/`; sources and license are recorded in `ASSETS.md`.
+- The subscribe block is front-end only (a mailto form) — no backend, no mailing list yet. A signup backend can be wired up later, when there's real traffic.
+- The QuietIncense social links in the footer are placeholders — replace them with the real URLs.
 - No secrets, tokens, or private contact info in this repo.
