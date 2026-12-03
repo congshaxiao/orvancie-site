@@ -8,6 +8,7 @@ a { color: #6b4f2a; }
 .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 64px; }
 header.site { text-align: center; padding: 56px 20px 8px; }
 header.site h1 { font-size: 34px; letter-spacing: .35em; margin: 0 0 6px; font-weight: normal; }
+.brand { text-transform: uppercase; }
 header.site p.tag { margin: 0; color: #7a6f60; font-style: italic; }
 nav { text-align: center; padding: 16px 0 8px; font-size: 14px; }
 nav a { margin: 0 12px; text-decoration: none; }
