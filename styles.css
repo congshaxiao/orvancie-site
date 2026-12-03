@@ -175,6 +175,7 @@ footer {
   margin-top: 80px;
 }
 footer a { color: var(--muted); }
+footer .social { margin: 12px 0 0; }
 
 /* Article pages. */
 .note {
