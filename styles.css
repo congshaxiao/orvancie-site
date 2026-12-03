@@ -218,3 +218,22 @@ li { margin-bottom: 6px; }
   .card { max-width: none; margin: 0; }
   .card-media { aspect-ratio: 3 / 2; }
 }
+
+/* Floating WhatsApp button: mobile only, bottom-right. */
+.wa-float { display: none; }
+@media (max-width: 640px) {
+  .wa-float {
+    display: block;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+    background: var(--btn);
+    color: #F4F0E8;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(43, 42, 39, .25);
+  }
+}
