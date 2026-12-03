@@ -4,7 +4,7 @@ Orvancie — a small incense brand. Static site, no database, no JavaScript, no 
 
 ## What this site does
 
-- Homepage: brand, first incense (Goose Pear), and chat buttons (WhatsApp / Telegram / LINE) for orders.
+- Homepage: brand, a product section (left empty for now), and chat buttons (WhatsApp / Telegram / LINE) for orders.
 - Guides (`/blog/`): short SEO articles. Article URLs use English keywords, no dates, e.g. `/blog/how-to-burn-incense-sticks-for-sleep.html`.
 - No store yet. Orders go through chat; price and shipping are confirmed in chat.
 
