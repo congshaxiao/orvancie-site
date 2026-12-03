@@ -96,54 +96,33 @@ header.site nav a:hover { text-decoration: underline; }
 }
 .btn:hover { background: #4E5B54; }
 
-/* Products: three arched cards. */
-.products .cards {
+/* Scene cards: arched photo on top, name and one line below. */
+.scenes .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin: 32px 0;
 }
-.card {
+.card { text-align: center; }
+.card-media {
   aspect-ratio: 3 / 4;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 999px 999px 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
-.card span { font-size: 13px; color: var(--muted); }
-.card span.card-no {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  font-size: 22px;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-/* When a product arrives, the <img> fills the arch and the name sits below it. */
-.card img {
-  flex: 1;
+.card-media img {
   width: 100%;
-  min-height: 0;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
 .card-name {
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   font-size: 18px;
-  margin: 12px 0;
+  margin: 16px 0 4px;
 }
-.price-note { font-size: 14px; color: var(--muted); }
-
-/* Scenes: three text blocks, top-aligned. */
-.scenes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 32px;
-}
-.scene p { color: var(--muted); font-size: 15px; }
+.card-text { font-size: 14px; color: var(--muted); margin: 0; }
 
 /* Guide entry: horizontal card, whole card is a link. */
 .guide-card {
@@ -206,13 +185,13 @@ li { margin-bottom: 6px; }
   header.site { flex-wrap: wrap; gap: 12px; }
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .hero-arch { max-width: 320px; }
-  .products .cards { grid-template-columns: 1fr; gap: 20px; }
+  .scenes .cards { grid-template-columns: 1fr; gap: 20px; }
   .card { max-width: 320px; margin: 0 auto; width: 100%; }
-  .scenes-grid { grid-template-columns: 1fr; gap: 24px; }
   .guide-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
 }
 
-/* Mobile: ≤640px — product cards about half as tall, flush with content edges. */
+/* Mobile: ≤640px — scene photos about half as tall, flush with content edges. */
 @media (max-width: 640px) {
-  .card { aspect-ratio: 3 / 2; max-width: none; margin: 0; }
+  .card { max-width: none; margin: 0; }
+  .card-media { aspect-ratio: 3 / 2; }
 }
