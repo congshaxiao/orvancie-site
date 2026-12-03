@@ -4,7 +4,7 @@ Orvancie — a small incense brand. Static site, no database, no JavaScript, no 
 
 ## What this site does
 
-- Homepage: hero (text + arched gradient), three product placeholder cards, three scenes (yoga / meditation / sleep), a guide entry, and a WhatsApp contact section. No product yet.
+- Homepage: hero (text + arched gradient, one WhatsApp button), three product placeholder cards, three scenes (yoga / meditation / sleep), a guide entry, and a contact section (email). No product yet.
 - Guides (`/blog/`): short SEO articles. Article URLs use English keywords, no dates, e.g. `/blog/how-to-burn-incense-sticks-for-sleep.html`.
 - No store yet. Orders go through chat; price and shipping are confirmed in chat.
 
