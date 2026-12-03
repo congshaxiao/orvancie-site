@@ -20,6 +20,21 @@ h2 { font-size: 24px; margin: 40px 0 10px; font-weight: normal; }
 h3 { font-size: 18px; margin: 28px 0 6px; font-weight: normal; }
 p { margin: 0 0 14px; }
 .product { border-top: 1px solid #ddd2c2; border-bottom: 1px solid #ddd2c2; padding: 28px 0; margin: 32px 0; }
+.product-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #e9e2d6;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+}
+.product-media span {
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  color: #8a7d6c;
+}
 .product .price-note { font-family: system-ui, sans-serif; font-size: 14px; color: #7a6f60; }
 .chat { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
 .chat a {
