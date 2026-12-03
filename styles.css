@@ -179,6 +179,17 @@ footer a { color: var(--muted); }
   padding-left: 12px;
   margin: 24px 0;
 }
+/* Article body: paragraphs, lists and blockquotes share one width. */
+article.guide ul, article.guide ol, article.guide blockquote { max-width: 60ch; }
+.article-cta {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 24px;
+  margin: 32px 0;
+  max-width: 60ch;
+}
+.article-cta p { margin: 0 0 16px; }
 article.guide h1 { font-size: 32px; }
 .meta { font-size: 13px; color: var(--muted); }
 ul { padding-left: 20px; }
@@ -196,4 +207,9 @@ li { margin-bottom: 6px; }
   .card { max-width: 320px; margin: 0 auto; width: 100%; }
   .scenes-grid { grid-template-columns: 1fr; gap: 24px; }
   .guide-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+}
+
+/* Mobile: ≤640px — product cards about half as tall, flush with content edges. */
+@media (max-width: 640px) {
+  .card { aspect-ratio: 3 / 2; max-width: none; margin: 0; }
 }

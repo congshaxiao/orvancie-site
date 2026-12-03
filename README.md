@@ -26,7 +26,7 @@ WhatsApp is filled in: the homepage chat button links to `https://wa.me/44785185
 ## Adding an article
 
 1. Write a new HTML file in `blog/`, following `blog/how-to-burn-incense-sticks-for-sleep.html`.
-2. Add one line to `blog/index.html` and one URL to `sitemap.xml`.
+2. Add one guide-card block to `blog/index.html` and one URL to `sitemap.xml`.
 3. Once a URL is published, don't change it — it hurts SEO.
 
 ## Notes
