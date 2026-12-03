@@ -21,11 +21,7 @@ Merge to `main` = live on orvancie.com. `main` is protected; all changes go thro
 
 ## Before going live
 
-Fill in the WhatsApp placeholder in `index.html`:
-
-- `YOUR-WHATSAPP-NUMBER` → WhatsApp number, digits only with country code
-
-Until then the chat button is a placeholder link — don't share the site publicly.
+WhatsApp is filled in: the homepage chat button links to `https://wa.me/447851853342`.
 
 ## Adding an article
 
