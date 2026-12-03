@@ -1,4 +1,4 @@
-/* Orvancie — static site, no framework, no JavaScript, no images, no external fonts. */
+/* Orvancie — static site, no framework, no JavaScript, no external fonts. */
 :root {
   --bg: #F4F0E8;
   --card: #EAE3D6;
@@ -66,11 +66,14 @@ header.site nav a:hover { text-decoration: underline; }
   aspect-ratio: 3 / 4;
   border: 1px solid var(--line);
   border-radius: 999px 999px 0 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 30% 30%, rgba(138, 154, 139, .38), transparent 70%),
-    radial-gradient(ellipse 70% 55% at 72% 68%, rgba(234, 227, 214, .85), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 50% 18%, rgba(138, 154, 139, .22), transparent 70%),
-    linear-gradient(180deg, var(--card), var(--bg));
+  overflow: hidden;
+  background: var(--card);
+}
+.hero-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .hero-arch::after {
   content: "";
@@ -93,54 +96,33 @@ header.site nav a:hover { text-decoration: underline; }
 }
 .btn:hover { background: #4E5B54; }
 
-/* Products: three arched cards. */
-.products .cards {
+/* Scene cards: arched photo on top, name and one line below. */
+.scenes .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin: 32px 0;
 }
-.card {
+.card { text-align: center; }
+.card-media {
   aspect-ratio: 3 / 4;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 999px 999px 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
-.card span { font-size: 13px; color: var(--muted); }
-.card span.card-no {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  font-size: 22px;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-/* When a product arrives, the <img> fills the arch and the name sits below it. */
-.card img {
-  flex: 1;
+.card-media img {
   width: 100%;
-  min-height: 0;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
 .card-name {
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   font-size: 18px;
-  margin: 12px 0;
+  margin: 16px 0 4px;
 }
-.price-note { font-size: 14px; color: var(--muted); }
-
-/* Scenes: three text blocks, top-aligned. */
-.scenes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 32px;
-}
-.scene p { color: var(--muted); font-size: 15px; }
+.card-text { font-size: 14px; color: var(--muted); margin: 0; }
 
 /* Guide entry: horizontal card, whole card is a link. */
 .guide-card {
@@ -160,6 +142,29 @@ header.site nav a:hover { text-decoration: underline; }
 .guide-card p { margin: 0; color: var(--muted); }
 .guide-link { white-space: nowrap; font-size: 15px; color: var(--btn); }
 
+/* Subscribe: email input + button, no backend yet. */
+.subscribe-form { margin-top: 24px; }
+.subscribe-form label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.subscribe-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.subscribe-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.subscribe-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.subscribe-form .btn { border: none; cursor: pointer; font: inherit; }
+
 /* Contact + footer. */
 .contact .btn { margin-top: 8px; }
 footer {
@@ -170,6 +175,7 @@ footer {
   margin-top: 80px;
 }
 footer a { color: var(--muted); }
+footer .social { margin: 12px 0 0; }
 
 /* Article pages. */
 .note {
@@ -203,13 +209,32 @@ li { margin-bottom: 6px; }
   header.site { flex-wrap: wrap; gap: 12px; }
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .hero-arch { max-width: 320px; }
-  .products .cards { grid-template-columns: 1fr; gap: 20px; }
+  .scenes .cards { grid-template-columns: 1fr; gap: 20px; }
   .card { max-width: 320px; margin: 0 auto; width: 100%; }
-  .scenes-grid { grid-template-columns: 1fr; gap: 24px; }
   .guide-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
 }
 
-/* Mobile: ≤640px — product cards about half as tall, flush with content edges. */
+/* Mobile: ≤640px — scene photos about half as tall, flush with content edges. */
 @media (max-width: 640px) {
-  .card { aspect-ratio: 3 / 2; max-width: none; margin: 0; }
+  .card { max-width: none; margin: 0; }
+  .card-media { aspect-ratio: 3 / 2; }
+}
+
+/* Floating WhatsApp button: mobile only, bottom-right. */
+.wa-float { display: none; }
+@media (max-width: 640px) {
+  .wa-float {
+    display: block;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+    background: var(--btn);
+    color: #F4F0E8;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(43, 42, 39, .25);
+  }
 }
