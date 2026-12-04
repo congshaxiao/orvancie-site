@@ -17,11 +17,18 @@ export async function onRequestPost(context) {
   const wantsJson = (request.headers.get("accept") || "").includes("application/json");
 
   let email = "";
+  let honeypot = "";
   try {
     const form = await request.formData();
     email = (form.get("email") || "").toString().trim().toLowerCase();
+    honeypot = (form.get("website") || "").toString().trim();
   } catch (e) {
     email = "";
+  }
+
+  // Honeypot filled: a bot. Pretend it worked, store nothing.
+  if (honeypot) {
+    return reply(wantsJson, 200, "Thank you. We'll write when our first incense arrives. One note, when there's something to say.");
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -31,6 +38,26 @@ export async function onRequestPost(context) {
   const kv = env.SUBSCRIBERS;
   if (!kv) {
     return reply(wantsJson, 503, "Signups aren't set up yet — please email hello@orvancie.com instead.");
+  }
+
+  // Basic rate limit: at most 5 signups per IP per hour (needs KV).
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const rlKey = "rl:" + ip;
+  try {
+    const now = Date.now();
+    const raw = await kv.get(rlKey);
+    const state = raw ? JSON.parse(raw) : { count: 0, resetAt: now + 3600 * 1000 };
+    if (now > state.resetAt) {
+      state.count = 0;
+      state.resetAt = now + 3600 * 1000;
+    }
+    if (state.count >= 5) {
+      return reply(wantsJson, 429, "Too many signups from this address — please try again later, or email hello@orvancie.com.");
+    }
+    state.count += 1;
+    await kv.put(rlKey, JSON.stringify(state), { expirationTtl: 3600 });
+  } catch (e) {
+    // Rate limiting is best-effort; a KV error here must not block signups.
   }
 
   try {

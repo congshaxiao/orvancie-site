@@ -100,6 +100,8 @@
       <input id="subscribe-email" name="email" type="email" placeholder="you@example.com" required>
       <button class="btn" type="submit">Notify me</button>
     </div>
+    <!-- Honeypot: humans never see or fill this; bots often do. -->
+    <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="subscribe-status" role="status"></p>
   </form>
 </section>
