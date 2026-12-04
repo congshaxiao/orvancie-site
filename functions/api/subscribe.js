@@ -1,6 +1,7 @@
 // POST /api/subscribe — store a signup email in KV (binding SUBSCRIBERS).
-// The homepage form posts here directly, so the site itself stays pure
-// static with no JavaScript: the browser shows the thank-you page below.
+// The homepage form submits with fetch (Accept: application/json) and gets a
+// JSON reply so the page does not reload; a plain form post (no JavaScript)
+// still gets the HTML thank-you page below.
 //
 // Owner setup (Cloudflare dashboard, congshaxiao account):
 //   1. Workers & Pages -> KV -> Create a namespace (e.g. "orvancie-subscribers").
@@ -8,11 +9,12 @@
 //      bindings -> Add binding: variable name SUBSCRIBERS, namespace
 //      orvancie-subscribers -> Save, then redeploy (or wait for the next
 //      push to main, which deploys automatically).
-// Until the binding exists, signups get a friendly "not set up yet" page
+// Until the binding exists, signups get a friendly "not set up yet" message
 // instead of failing silently.
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const wantsJson = (request.headers.get("accept") || "").includes("application/json");
 
   let email = "";
   try {
@@ -23,33 +25,37 @@ export async function onRequestPost(context) {
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return new Response(page("Almost there.", "Please enter a valid email address."), {
-      status: 400,
-      headers: { "content-type": "text/html; charset=utf-8" },
-    });
+    return reply(wantsJson, 400, "Please enter a valid email address.");
   }
 
   const kv = env.SUBSCRIBERS;
   if (!kv) {
-    return new Response(
-      page("Almost there.", "Signups aren't set up yet — please email hello@orvancie.com instead."),
-      { status: 503, headers: { "content-type": "text/html; charset=utf-8" } }
-    );
+    return reply(wantsJson, 503, "Signups aren't set up yet — please email hello@orvancie.com instead.");
   }
 
   try {
     await kv.put("email:" + email, JSON.stringify({ email, at: new Date().toISOString() }));
   } catch (e) {
-    return new Response(
-      page("Almost there.", "Something went wrong — please email hello@orvancie.com instead."),
-      { status: 500, headers: { "content-type": "text/html; charset=utf-8" } }
-    );
+    return reply(wantsJson, 500, "Something went wrong — please email hello@orvancie.com instead.");
   }
 
-  return new Response(
-    page("Thank you.", "We'll write when our first incense arrives. One note, when there's something to say."),
-    { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }
-  );
+  return reply(wantsJson, 200, "Thank you. We'll write when our first incense arrives. One note, when there's something to say.");
+}
+
+// One reply path for both formats: JSON for the fetch form, a small HTML page
+// for a plain form post (no JavaScript).
+function reply(wantsJson, status, message) {
+  if (wantsJson) {
+    return new Response(JSON.stringify({ ok: status === 200, message }), {
+      status,
+      headers: { "content-type": "application/json; charset=utf-8" },
+    });
+  }
+  const title = status === 200 ? "Thank you." : "Almost there.";
+  return new Response(page(title, message), {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8" },
+  });
 }
 
 function page(title, body) {
