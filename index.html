@@ -90,14 +90,20 @@
   <h2>Get a note when our first incense arrives</h2>
   <p>Leave your email and we'll write when it's ready. No newsletters, no noise — one note, when there's something to say.</p>
   <!-- Subscribe posts to a Cloudflare Pages Function (functions/api/subscribe.js)
-       that stores the email in KV (binding SUBSCRIBERS). No JavaScript on the
-       page itself — the browser shows the function's thank-you page. -->
+       that stores the email in KV (binding SUBSCRIBERS). The form submits
+       with fetch (see the script at the end of the page) so the page does not
+       reload; without JavaScript it falls back to a normal post and the
+       function shows a thank-you page. -->
   <form class="subscribe-form" action="/api/subscribe" method="post">
     <label for="subscribe-email">Email address</label>
     <div class="subscribe-row">
       <input id="subscribe-email" name="email" type="email" placeholder="you@example.com" required>
       <button class="btn" type="submit">Notify me</button>
     </div>
+    <!-- Honeypot: humans never see or fill this; bots often do. -->
+    <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="subscribe-status" role="status"></p>
+    <p class="subscribe-note">We only use your email to write about our first incense.</p>
   </form>
 </section>
 
@@ -107,11 +113,45 @@
 </section>
 
 <footer>
-  © 2026 <span class="brand">Orvancie</span> · <a href="mailto:hello@orvancie.com">hello@orvancie.com</a>
+  © 2026 <span class="brand">Orvancie</span> · <a href="mailto:hello@orvancie.com">hello@orvancie.com</a> · <a href="/privacy/">Privacy</a>
   <!-- Social links are placeholders — replace with the real QuietIncense URLs. -->
   <p class="social">Follow us on <a href="https://www.instagram.com/quiet_incense" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@quiet_incense" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/quiet_incense" rel="noopener">Facebook</a></p>
 </footer>
 
 </div>
+<script>
+// Subscribe form: submit without reloading the page. Shows the result
+// inline and keeps the typed email on error so nothing is lost.
+(function () {
+  var form = document.querySelector('.subscribe-form');
+  if (!form) return;
+  var status = form.querySelector('.subscribe-status');
+  var emailInput = form.querySelector('input[name="email"]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Sending…';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        return { ok: res.ok, message: data.message || '' };
+      }).catch(function () {
+        return { ok: res.ok, message: '' };
+      });
+    }).then(function (result) {
+      if (result.ok) {
+        status.textContent = result.message || "Thank you. We'll write when our first incense arrives.";
+        emailInput.value = '';
+      } else {
+        status.textContent = result.message || 'Something went wrong — please email hello@orvancie.com instead.';
+      }
+    }).catch(function () {
+      status.textContent = 'Something went wrong — please email hello@orvancie.com instead.';
+    });
+  });
+})();
+</script>
 </body>
 </html>
