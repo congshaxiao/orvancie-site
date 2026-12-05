@@ -25,13 +25,16 @@
   "email": "hello@orvancie.com"
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="wrap">
 
 <header class="site">
-  <p class="brand">Orvancie</p>
+  <p class="brand">Orvancie <span class="seal">香</span></p>
   <nav>
     <a href="/">Home</a>
     <a href="/blog/">Guides</a>
@@ -55,7 +58,7 @@
     <div class="card">
       <div class="card-media"><img src="images/scene-yoga.webp" alt="Sunlight falling into a quiet, empty room" width="620" height="1126" loading="lazy"></div>
       <p class="card-name">After yoga</p>
-      <p class="card-text">Light one stick as you come off the mat, and let the room settle with you.</p>
+      <p class="card-text">Light one stick as you come off the mat.</p>
     </div>
     <div class="card">
       <div class="card-media"><img src="images/scene-evening.webp" alt="A candle and a cup of tea on a tray" width="800" height="1200" loading="lazy"></div>
@@ -142,7 +145,7 @@
       });
     }).then(function (result) {
       if (result.ok) {
-        status.textContent = result.message || "Thank you. We'll write when our first incense arrives.";
+        status.textContent = result.message || "Thank you for subscribing. We'll write when there's something to say.";
         emailInput.value = '';
       } else {
         status.textContent = result.message || 'Something went wrong — please email hello@orvancie.com instead.';
