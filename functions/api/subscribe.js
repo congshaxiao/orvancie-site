@@ -28,7 +28,7 @@ export async function onRequestPost(context) {
 
   // Honeypot filled: a bot. Pretend it worked, store nothing.
   if (honeypot) {
-    return reply(wantsJson, 200, "Thank you. We'll write when our first incense arrives. One note, when there's something to say.");
+    return reply(wantsJson, 200, "Thank you for subscribing. We'll write when there's something to say.");
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -66,7 +66,7 @@ export async function onRequestPost(context) {
     return reply(wantsJson, 500, "Something went wrong — please email hello@orvancie.com instead.");
   }
 
-  return reply(wantsJson, 200, "Thank you. We'll write when our first incense arrives. One note, when there's something to say.");
+  return reply(wantsJson, 200, "Thank you for subscribing. We'll write when there's something to say.");
 }
 
 // One reply path for both formats: JSON for the fetch form, a small HTML page
