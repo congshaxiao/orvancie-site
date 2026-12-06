@@ -1,11 +1,11 @@
 /* Orvancie — static site, no framework, no JavaScript, no external fonts. */
 :root {
-  --bg: #F4F0E8;
-  --card: #EAE3D6;
-  --text: #2B2A27;
+  --bg: #FEFDFB;
+  --card: #F4F0E8;
+  --text: #1E1C1A;
   --muted: #6B665D;
-  --accent: #8A9A8B;
-  --btn: #3F4A44;
+  --accent: #B03B29;
+  --btn: #B03B29;
   --line: #D8D0C0;
 }
 * { box-sizing: border-box; }
@@ -29,18 +29,20 @@ p { margin: 0 0 16px; max-width: 60ch; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
 section { margin: 80px 0; }
 
-/* Brand: HTML keeps "Orvancie", CSS shows ORVANCIE. */
-.brand { text-transform: uppercase; }
+/* Brand logo: stacked mark + wordmark (SVG, never retyped). */
+.brand { display: inline-flex; line-height: 0; }
+.brand-logo { height: 48px; width: auto; display: block; }
+.brand-mark { display: none; }
+.footer-logo { height: 40px; width: auto; display: block; margin-bottom: 12px; }
 
 /* Header: brand left, nav right. */
 header.site {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 24px;
   padding: 32px 0;
 }
-header.site .brand { font-size: 22px; margin: 0; }
 header.site nav { font-size: 14px; }
 header.site nav a { margin-left: 24px; text-decoration: none; color: var(--text); }
 header.site nav a:first-child { margin-left: 0; }
@@ -88,13 +90,13 @@ header.site nav a:hover { text-decoration: underline; }
 .btn {
   display: inline-block;
   background: var(--btn);
-  color: #F4F0E8;
+  color: #FEFDFB;
   font-size: 15px;
   text-decoration: none;
   padding: 12px 26px;
   border-radius: 4px;
 }
-.btn:hover { background: #4E5B54; }
+.btn:hover { background: #8F2F21; }
 
 /* Scene cards: arched photo on top, name and one line below. */
 .scenes .cards {
@@ -211,6 +213,8 @@ li { margin-bottom: 6px; }
   h2 { font-size: 24px; }
   section { margin: 64px 0; }
   header.site { flex-wrap: wrap; gap: 12px; }
+  .brand-logo { display: none; }
+  .brand-mark { display: block; height: 40px; width: auto; }
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .hero-arch { max-width: 320px; }
   .scenes .cards { grid-template-columns: 1fr; gap: 20px; }
@@ -234,11 +238,11 @@ li { margin-bottom: 6px; }
     bottom: 16px;
     z-index: 10;
     background: var(--btn);
-    color: #F4F0E8;
+    color: #FEFDFB;
     font-size: 14px;
     text-decoration: none;
     padding: 12px 18px;
     border-radius: 999px;
-    box-shadow: 0 2px 12px rgba(43, 42, 39, .25);
+    box-shadow: 0 2px 12px rgba(30, 28, 26, .25);
   }
 }
