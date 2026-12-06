@@ -29,11 +29,18 @@ p { margin: 0 0 16px; max-width: 60ch; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
 section { margin: 80px 0; }
 
-/* Brand logo: stacked mark + wordmark (SVG, never retyped). */
-.brand { display: inline-flex; line-height: 0; }
-.brand-logo { height: 48px; width: auto; display: block; }
-.brand-mark { display: none; }
-.footer-logo { height: 40px; width: auto; display: block; margin-bottom: 12px; }
+/* Brand: round mark + wordmark text, vertically aligned. */
+.brand { display: inline-flex; align-items: center; gap: 12px; line-height: 1; text-decoration: none; }
+.brand-mark { height: 48px; width: auto; display: block; }
+.brand-word {
+  font-family: 'Didot', 'Bodoni MT', 'Bodoni 72', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1E1C1A;
+}
+.footer-logo { height: 56px; width: auto; display: block; margin-bottom: 12px; }
 
 /* Header: brand left, nav right. */
 header.site {
@@ -213,8 +220,8 @@ li { margin-bottom: 6px; }
   h2 { font-size: 24px; }
   section { margin: 64px 0; }
   header.site { flex-wrap: wrap; gap: 12px; }
-  .brand-logo { display: none; }
-  .brand-mark { display: block; height: 40px; width: auto; }
+  .brand-mark { height: 40px; }
+  .brand-word { font-size: 18px; }
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .hero-arch { max-width: 320px; }
   .scenes .cards { grid-template-columns: 1fr; gap: 20px; }
