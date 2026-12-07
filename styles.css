@@ -235,24 +235,21 @@ li { margin-bottom: 6px; }
   .card-media { aspect-ratio: 3 / 2; }
 }
 
-/* Floating WhatsApp button: round, brand red, mobile only, bottom-right. */
-.wa-float { display: none; }
-@media (max-width: 640px) {
-  .wa-float {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 10;
-    width: 56px;
-    height: 56px;
-    background: var(--btn);
-    color: #FEFDFB;
-    text-decoration: none;
-    border-radius: 50%;
-    box-shadow: 0 2px 12px rgba(30, 28, 26, .25);
-  }
-  .wa-float svg { width: 30px; height: 30px; fill: #FEFDFB; }
+/* Floating WhatsApp button: round, brand red, bottom-right, all screens. */
+.wa-float {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  background: var(--btn);
+  color: #FEFDFB;
+  text-decoration: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(30, 28, 26, .25);
 }
+.wa-float svg { width: 30px; height: 30px; fill: #FEFDFB; }
