@@ -202,6 +202,10 @@ footer .social { margin: 12px 0 0; }
 article.guide ul, article.guide ol, article.guide blockquote { max-width: 60ch; }
 article.guide figure { margin: 24px 0; max-width: 60ch; }
 article.guide figure img { max-width: 100%; height: auto; display: block; border-radius: 4px; }
+.table-wrap { overflow-x: auto; max-width: 60ch; margin: 24px 0; }
+article.guide table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 15px; }
+article.guide th, article.guide td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+article.guide thead th { background: var(--card); }
 .article-cta {
   background: var(--card);
   border: 1px solid var(--line);
