@@ -125,8 +125,7 @@
 <footer>
   <img class="footer-logo" src="/orvancie-mark.svg" alt="Orvancie" width="56" height="56">
   <p>© 2026 Orvancie · <a href="mailto:hello@orvancie.com">hello@orvancie.com</a> · <a href="/privacy/">Privacy</a></p>
-  <!-- Social links are placeholders — replace with the real QuietIncense URLs. -->
-  <p class="social">Follow ORVANCIE on <a href="#" rel="noopener">Instagram</a> · <a href="#" rel="noopener">TikTok</a> · <a href="#" rel="noopener">Facebook</a></p>
+  <p class="social">Follow ORVANCIE on <a href="https://www.instagram.com/quiet_incense/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@quiet_incense" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/QuietIncense/" rel="noopener">Facebook</a> · <a href="https://www.pinterest.com/QuietIncense/" rel="noopener">Pinterest</a></p>
 </footer>
 
 </div>
@@ -155,11 +154,18 @@
       if (result.ok) {
         status.textContent = result.message || "Thank you for subscribing. We'll write when there's something to say.";
         emailInput.value = '';
+        if (window.gtag) gtag('event', 'generate_lead', { method: 'subscribe_form' });
       } else {
         status.textContent = result.message || 'Something went wrong — please email hello@orvancie.com instead.';
       }
     }).catch(function () {
       status.textContent = 'Something went wrong — please email hello@orvancie.com instead.';
+    });
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    var wa = document.querySelector('.wa-float');
+    if (wa) wa.addEventListener('click', function () {
+      if (window.gtag) gtag('event', 'whatsapp_click');
     });
   });
 })();
