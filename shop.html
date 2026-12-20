@@ -18,29 +18,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="stylesheet" href="/styles.css">
 <style>
-.wrap{max-width:1100px}
-.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
-.product{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;text-align:left}
-.product .card-media{margin:-14px -14px 12px;border:0;border-bottom:1px solid var(--line);overflow:hidden}
-.product .card-media{position:relative;height:0;padding-top:calc(100% + 28px);aspect-ratio:auto;border-radius:0}.product .card-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
-.product h2{font-size:19px;margin:0 0 8px}
-.price{font-size:20px;color:var(--accent);margin:8px 0}
-.specs{font-size:14px;color:var(--muted);margin:0 0 14px;padding-left:18px}
-.product .btn{display:block;text-align:center}
-.product p{font-size:14px;line-height:1.5}.product .btn{font-size:13px;padding:10px 6px}.product-video{position:relative;aspect-ratio:9/16;max-width:200px;margin:0 auto 14px;background:#000}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:32px 0}
+.product{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px;text-align:left}
+.product .card-media{margin:-20px -20px 16px;border:0;border-bottom:1px solid var(--line)}
+.price{font-size:22px;color:var(--accent);margin:8px 0}
+.specs{font-size:14px;color:var(--muted);margin:0 0 16px;padding-left:18px}
+.product .btn{display:block;text-align:center;margin-top:auto}
+.product-video{position:relative;aspect-ratio:9/16;max-width:320px;margin:0 auto 16px;background:#000}
 .product-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:900px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){
- .wrap{max-width:100%}
- .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
- .product{padding:12px}
- .product .card-media{margin:-12px -12px 10px;padding-top:calc(100% + 24px)}
- .product p{font-size:13px;line-height:1.45}
- .specs{font-size:12px;padding-left:14px}
- .product .btn{font-size:13px;padding:10px 6px}
- .product h2{font-size:17px}
- .product-video{max-width:240px}
-}
+@media(max-width:800px){.shop-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -54,8 +40,7 @@
   <p class="hero-tag">Handmade in China</p>
   <h1>Incense for slow evenings.</h1>
   <p>Four handmade scents to start with. Message us on WhatsApp to ask about a scent, shipping to your country, or ordering — we reply personally.</p>
-  <p>Prices in USD.</p>
-  <p>Blended, arranged and dried by hand.</p>
+  <p class="specs" style="padding-left:0">Blended, arranged and dried by hand. Prices in USD.</p>
   <div class="shop-grid">
     <article class="product">
       <div class="card-media"><img src="/images/osmanthus-rain.webp" alt="Osmanthus Rain incense sticks drying on a tray" loading="lazy"></div>
@@ -81,7 +66,6 @@
       <p>Pear sweetness with warm woods and a milky softness — our richest evening scent.</p>
       <p class="price">$38</p>
       <ul class="specs"><li>10 g, about 28 sticks</li><li>Each stick burns about 50–60 minutes</li></ul>
-      <div class="product-video"><iframe src="https://www.youtube-nocookie.com/embed/WtQuUQCaBKU" title="Goose Pear incense making" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <a class="btn" href="https://wa.me/447851853342?text=Hi%20Orvancie%2C%20I%27m%20interested%20in%20Goose%20Pear%20incense%20(%2438).%20Could%20you%20tell%20me%20about%20shipping%20to%20my%20country%3F" rel="noopener" data-product="Goose Pear" data-placement="shop_product">Ask on WhatsApp</a>
     </article>
 
@@ -95,7 +79,10 @@
     </article>
   </div>
 
-  <p>Not sure which scent fits your evening? <a data-product="" data-placement="shop_recommendation" href="https://wa.me/447851853342?text=Hi%20Orvancie%2C%20which%20incense%20would%20you%20recommend%20for%20a%20slow%20evening%3F" rel="noopener">Ask us on WhatsApp</a> — tell us your country and we will work out shipping with you.</p>
+  <h2 style="text-align:center">How Goose Pear is made</h2>
+  <div class="product-video"><iframe src="https://www.youtube-nocookie.com/embed/WtQuUQCaBKU" title="Goose Pear incense making" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+  <p>Not sure which scent fits your evening? <a data-product="general" data-placement="shop_recommendation" href="https://wa.me/447851853342?text=Hi%20Orvancie%2C%20which%20incense%20would%20you%20recommend%20for%20a%20slow%20evening%3F" rel="noopener">Ask us on WhatsApp</a> — tell us your country and we will work out shipping with you.</p>
 </section>
 
 <footer>
@@ -108,7 +95,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.gtag) gtag('event', 'whatsapp_click', { product: a.dataset.product || '', placement: a.dataset.placement || '' });
+      if (window.gtag) gtag('event', 'whatsapp_click', { product: a.dataset.product || '', placement: a.dataset.placement || '', transport_type: 'beacon' });
     });
   });
 });
