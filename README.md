@@ -36,3 +36,4 @@ WhatsApp is filled in: the homepage chat button links to `https://wa.me/44785185
 - The subscribe block is front-end only (a mailto form) — no backend, no mailing list yet. A signup backend can be wired up later, when there's real traffic.
 - The QuietIncense social links in the footer are placeholders — replace them with the real URLs.
 - No secrets, tokens, or private contact info in this repo.
+- WhatsApp clicks send GA4 event `whatsapp_click` with `product` and `placement` parameters (from `data-product` / `data-placement` attributes). In GA4, register `product` and `placement` as custom dimensions to see them in reports; mark `whatsapp_click` as a key event if you want it counted as a conversion.
